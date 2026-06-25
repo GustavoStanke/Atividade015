@@ -5,18 +5,18 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.senac.atividade015.ui.components.PasswordField
 import com.senac.atividade015.ui.login.LoginViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
-    onLoginSuccess: () -> Unit,
+    onLoginSuccess: (Int) -> Unit,
     onNavigateToRegister: () -> Unit,
     onNavigateToForgotPassword: () -> Unit,
-    viewModel: LoginViewModel = viewModel()
+    viewModel: LoginViewModel
 ) {
     Scaffold(
         topBar = {
@@ -35,7 +35,8 @@ fun LoginScreen(
                 value = viewModel.email,
                 onValueChange = { viewModel.onEmailChange(it) },
                 label = { Text("E-mail") },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                isError = viewModel.errorMessage != null
             )
             Spacer(modifier = Modifier.height(8.dp))
             
@@ -47,6 +48,15 @@ fun LoginScreen(
                 onToggleVisibility = { viewModel.togglePasswordVisibility() },
                 modifier = Modifier.fillMaxWidth()
             )
+
+            viewModel.errorMessage?.let {
+                Text(
+                    text = it,
+                    color = Color.Red,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
             Button(
